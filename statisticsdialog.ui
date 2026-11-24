@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StatisticsDialog</class>
+ <widget class="QDialog" name="StatisticsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Статистика аэропорта</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* --- ОБЩИЙ ФОН --- */
+QMainWindow, QDialog {
+    background-color: #F4F7F9; /* Очень светлый, почти белый серо-голубой фон */
+}
+
+/* --- ШРИФТЫ --- */
+QLabel {
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    font-weight: 500;
+}
+
+/* --- КНОПКИ --- */
+QPushButton {
+    background-color: #005EB8; /* Глубокий авиационный синий */
+    color: white;
+    border: none;
+    border-radius: 6px;         /* Мягкие скругления */
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #004A94; /* Темнее при наведении */
+}
+QPushButton:pressed {
+    background-color: #003870; /* Еще темнее при нажатии */
+}
+QPushButton:disabled {
+    background-color: #C4CED4; /* Серый, если кнопка недоступна */
+    color: #7A8B94;
+}
+
+/* --- ВЫПАДАЮЩИЕ СПИСКИ И ПОЛЯ ВВОДА --- */
+QComboBox, QDateEdit {
+    background-color: white;
+    border: 1px solid #C4CED4;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 14px;
+    color: #333333;
+}
+QComboBox:focus, QDateEdit:focus {
+    border: 1px solid #005EB8; /* Синяя рамка при клике */
+}
+
+/* --- ТАБЛИЦА РЕЙСОВ --- */
+QTableWidget {
+    background-color: white;
+    border: 1px solid #E0E6ED;
+    border-radius: 6px;
+    gridline-color: #E0E6ED;
+    font-size: 14px;
+    selection-background-color: #E3F0FA; /* Светло-голубой при выборе строки */
+    selection-color: #333333;
+}
+QHeaderView::section {
+    background-color: #005EB8;
+    color: white;
+    font-weight: bold;
+    padding: 8px;
+    border: none;
+}
+/* Чередование цветов строк (зебра) */
+QTableWidget {
+    alternate-background-color: #F9FBFC; 
+}
+
+/* --- ВКЛАДКИ (В ОКНЕ СТАТИСТИКИ) --- */
+QTabWidget::pane {
+    border: 1px solid #E0E6ED;
+    background: white;
+    border-radius: 6px;
+}
+QTabBar::tab {
+    background: #F4F7F9;
+    border: 1px solid #E0E6ED;
+    padding: 8px 16px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    color: #666666;
+}
+QTabBar::tab:selected {
+    background: white;
+    color: #005EB8;
+    font-weight: bold;
+    border-bottom-color: white; /* Сливается с панелью */
+}
+
+/* --- РАДИОКНОПКИ --- */
+QRadioButton {
+    font-size: 14px;
+    color: #333333;
+    spacing: 8px;
+}
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="labelAirportName">
+     <property name="text">
+      <string>Аэропорт:</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>1</number>
+     </property>
+     <widget class="QWidget" name="tab">
+      <attribute name="title">
+       <string>За год</string>
+      </attribute>
+     </widget>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>За месяц</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QComboBox" name="comboBoxMonths">
+         <item>
+          <property name="text">
+           <string>Январь</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Февраль</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Март</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Апрель</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Май</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Июнь</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Июль</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Август</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Сентябрь</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Октябрь</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Ноябрь</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Декабрь</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="pushButtonClose">
+     <property name="text">
+      <string>Закрыть</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
