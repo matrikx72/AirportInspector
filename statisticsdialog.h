@@ -28,14 +28,12 @@ private slots:
 
 private:
     Ui::StatisticsDialog *ui;
-    QString currentAirportCode;
-
-    // Элементы для графиков
-    QChartView *yearlyChartView;
-    QChartView *monthlyChartView;
-    QChart *yearlyChart;
-    QChart *monthlyChart;
-    QLineSeries *monthlySeries;
+       QString currentAirportCode;
+       QChart *yearlyChart = nullptr;
+       QChartView *yearlyChartView = nullptr;
+       QChart *monthlyChart = nullptr;
+       QChartView *monthlyChartView = nullptr;
+       QLineSeries *monthlySeries = nullptr;
 };
 
 #endif // STATISTICSDIALOG_H

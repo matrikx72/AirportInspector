@@ -43,16 +43,17 @@ StatisticsDialog::StatisticsDialog(const QString &airportCode, const QString &ai
 
     // Создаем выпадающий список месяцев (ФТ19)
 
-
-    // Загрузка начальных данных
-    loadYearlyStats();
-    loadMonthlyStats(1); // По умолчанию Январь (ФТ21)
-
     // Подключение сигналов
 
     connect(ui->comboBoxMonths, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &StatisticsDialog::onMonthChanged);
       connect(ui->pushButtonClose, &QPushButton::clicked, this, &StatisticsDialog::onCloseClicked);
+
+    // Загрузка начальных данных
+    loadYearlyStats();
+    loadMonthlyStats(1); // По умолчанию Январь (ФТ21)
+
+
 }
 
 StatisticsDialog::~StatisticsDialog()
@@ -114,7 +115,6 @@ void StatisticsDialog::loadYearlyStats()
 void StatisticsDialog::loadMonthlyStats(int month)
 {
     QSqlQuery query;
-
     query.prepare("SELECT count(flight_no), date_trunc('day', scheduled_departure) as d "
                   "FROM bookings.flights f "
                   "WHERE (scheduled_departure::date > date('2016-08-31') AND scheduled_departure::date <= date('2017-08-31')) "
@@ -129,32 +129,35 @@ void StatisticsDialog::loadMonthlyStats(int month)
         return;
     }
 
-    // 1. Очищаем график от старых серий и осей
+    // 1. Отвязываем серии от графика (владение возвращается нам)
     monthlyChart->removeAllSeries();
-    for (QAbstractAxis *axis : monthlyChart->axes()) {
+
+    // 2. Удаляем оси — итерируемся по КОПИИ списка
+    const auto axes = monthlyChart->axes();
+    for (QAbstractAxis *axis : axes) {
         monthlyChart->removeAxis(axis);
         delete axis;
     }
 
-    // 2. Создаем новую серию и заполняем её данными
+    // 3. Новая серия
     monthlySeries = new QLineSeries();
     monthlySeries->setName("Количество рейсов");
+    int maxCount = 0;
 
     while (query.next()) {
         int count = query.value(0).toInt();
         QDateTime dt = query.value(1).toDateTime();
-        int dayOfMonth = dt.date().day();
-        monthlySeries->append(dayOfMonth, count);
+        monthlySeries->append(dt.date().day(), count);
+        maxCount = std::max(maxCount, count);
     }
 
-    // 3. Добавляем серию на график
     monthlyChart->addSeries(monthlySeries);
 
-    // 4. Создаем и привязываем оси
+    // 4. Оси
     QValueAxis *axisX = new QValueAxis();
     axisX->setTitleText("День месяца");
     axisX->setLabelFormat("%d");
-    axisX->setTickCount(11);
+    axisX->setTickCount(12);
     axisX->setRange(1, 31);
     monthlyChart->addAxis(axisX, Qt::AlignBottom);
     monthlySeries->attachAxis(axisX);
@@ -163,6 +166,7 @@ void StatisticsDialog::loadMonthlyStats(int month)
     axisY->setTitleText("Количество рейсов");
     axisY->setLabelFormat("%d");
     axisY->setTickCount(6);
+    axisY->setRange(0, std::max(1, maxCount)+2);
     monthlyChart->addAxis(axisY, Qt::AlignLeft);
     monthlySeries->attachAxis(axisY);
 }
